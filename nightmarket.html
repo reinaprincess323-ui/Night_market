@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Food Night Market 🍜</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* CSS Kustom */
+        body {
+            background-color: #f7f9fc;
+        }
+        .card-custom {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+        }
+        .card-custom:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .header-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url("D:/night market.JPEG"); /* Gambar latar belakang header */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 6rem 0;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Menambah bayangan teks agar lebih terbaca */
+        }
+        .food-title {
+            color: #333;
+            font-weight: 700;o
+        }
+        .card-img-top-custom {
+            height: 200px; /* Tinggi tetap untuk semua gambar card */
+            object-fit: cover; /* Memastikan gambar mengisi area tanpa terdistorsi */
+            width: 100%;
+        }
+        .input-group-text {
+            border-radius: 0.5rem 0 0 0.5rem !important; /* Membulatkan sudut input group */
+        }
+        .form-control {
+            border-radius: 0 0.5rem 0.5rem 0 !important; /* Membulatkan sudut input group */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-section text-center">
+        <div class="container">
+            <h1 class="display-2 fw-bolder">Street Food Around the World 🌍</h1>
+            <p class="lead fw-light">Explore unique and authentic street food wonders from around the world.</p>
+        </div>   
+    </header>
+    
+    <section id="food-list" class="container my-5">
+        <h2 class="text-center mb-4 food-title">List of the Best Dishes 🤤</h2>
+
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6">
+                <div class="input-group input-group-lg shadow-sm">
+                    <span class="input-group-text bg-light"><i class="fas fa-search"></i></span>
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search for food names ">
+                </div>
+            </div>
+        </div>
+        
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="foodContainer">
+            
+            <div class="col food-item" data-nama="Taco">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Taco" 
+                     data-country="Meksiko 🇲🇽" 
+                     data-detail="Irisan daging yang dipanggang vertikal disajikan dalam tortilla kecil dengan irisan nanas, bawang bombay, dan cilantro. Perpaduan sempurna antara rasa gurih, asam, dan pedas.">
+                    
+                    <img src="D:/taco.JPEG" class="card-img-top-custom" alt="Taco">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-danger mb-2"><i class="fas fa-flag"></i> Meksiko</span>
+                        <h5 class="card-title fw-bold">Taco</h5>
+                        <p class="card-text text-muted">Daging panggang vertikal, dengan irisan nanas, disajikan dalam tortilla.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-danger"></i> Pedas Sedang | <i class="fas fa-drumstick-bite"></i> Daging</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Pad Thai">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Pad Thai" 
+                     data-country="Thailand 🇹🇭" 
+                     data-detail="Mie beras yang ditumis dengan saus ikan, gula palem, asam jawa, udang, telur, tahu, tauge, dan daun kucai. Sering disajikan dengan jeruk nipis dan kacang cincang.">
+                    
+                    <img src="D:/Pad Thai.JPEG" class="card-img-top-custom" alt="Pad Thai">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-success mb-2"><i class="fas fa-flag"></i> Thailand</span>
+                        <h5 class="card-title fw-bold">Pad Thai</h5>
+                        <p class="card-text text-muted">Mie beras tumis dengan udang/ayam dan bumbu khas asam-manis.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-warning"></i> Tidak Pedas | <i class="fas fa-bowl-food"></i> Mie</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Samosa">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Samosa" 
+                     data-country="India 🇮🇳" 
+                     data-detail="Pastri goreng berbentuk segitiga renyah yang diisi dengan campuran kentang rebus, bawang, kacang polong, dan rempah-rempah India yang kuat. Biasanya disajikan dengan chutney (saus cocol).">
+                    
+                    <img src="D:/samosa.JPEG" class="card-img-top-custom" alt="Samosa">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-info mb-2"><i class="fas fa-flag"></i> India</span>
+                        <h5 class="card-title fw-bold">Samosa</h5>
+                        <p class="card-text text-muted">Gorengan segitiga dengan isian kentang berbumbu dan rempah-rempah.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-secondary"></i> Bervariasi | <i class="fas fa-utensils"></i> Gorengan</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Currywest">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Currywest" 
+                     data-country="Germany 🇩🇪" 
+                     data-detail=" Sebuah hidangan klasik Berlin yang autentik. Sosis babi yang direbus terlebih dahulu, kemudian digoreng, diiris tipis, dan dilumuri dengan saus tomat pedas yang dibumbui dengan bubuk kari. Biasanya disajikan bersama kentang goreng renyah.">
+                    
+                    <img src="D:/currywest.JPEG" class="card-img-top-custom" alt="Bakso">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-primary mb-2"><i class="fas fa-flag"></i> Germany</span>
+                        <h5 class="card-title fw-bold">Currywest</h5>
+                        <p class="card-text text-muted">Sebuah hidangan klasik Berlin yang autentik</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Pedas dikit | <i class="fas fa-utensils"></i> Kari</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Churros">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Churros" 
+                     data-country="Spanyol 🇪🇸" 
+                     data-detail="Adonan goreng yang dicetak panjang, ditaburi gula dan kayu manis. Paling enak dicocol dengan saus cokelat hangat dan kental. Merupakan camilan manis populer di Spanyol dan Amerika Latin.">
+                    
+                    <img src="D:/churros.JPEG" class="card-img-top-custom" alt="Churros">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-warning text-dark mb-2"><i class="fas fa-flag"></i> Spanyol</span>
+                        <h5 class="card-title fw-bold">Churros</h5>
+                        <p class="card-text text-muted">Adonan goreng manis, ditaburi gula, sering dicocol saus cokelat.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Tidak pedas | <i class="fas fa-cookie-bite"></i> Pencuci Mulut</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Bánh mì ">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Bánh mì" 
+                     data-country="Vietnam 🇻🇳" 
+                     data-detail="Sandwich fusi yang sempurna dengan roti baguette Prancis yang renyah, diisi dengan berbagai daging gurih, pâté, wortel dan daikon acar, mentimun, dan daun ketumbar segar.">
+                    
+                    <img src="D:/banh mi.JPEG" class="card-img-top-custom" alt="Banh mi">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-secondary mb-2"><i class="fas fa-flag"></i> Vietnam</span>
+                        <h5 class="card-title fw-bold">Bánh mì</h5>
+                        <p class="card-text text-muted">Sandwich fusi yang sempurna dengan roti baguette Prancis</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Tidak Pedas | <i class="fas fa-bread-slice"></i> Roti/Isian</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Dorayaki">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Dorayaki" 
+                     data-country="Japan 🇯🇵" 
+                     data-detail="kue manis tradisional Jepang yang terdiri dari dua buah pancake lembut yang dijepit dengan isian manis. Teksturnya sangat empuk, fluffy, dan sedikit lengket karena adonan biasanya dicampur madu atau mirin manis, membuat aromanya harum dan khas.">
+                    
+                    <img src="D:/Dorayaki.JPEG" class="card-img-top-custom" alt="Dorayaki">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-dark mb-2"><i class="fas fa-flag"></i> Japan</span>
+                        <h5 class="card-title fw-bold">Dorayaki</h5>
+                        <p class="card-text text-muted">kue manis tradisional Jepang yang terdiri dari dua buah pancake lembut yang dijepit dengan isian manis.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Tidak pedas | <i class="fas fa-cookie-bite"></i> Pencuci Mulut</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Falafel">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Falafel" 
+                     data-country="Middle East " 
+                     data-detail="Bola-bola atau patty goreng yang terbuat dari buncis atau kacang fava yang digiling, dicampur dengan rempah-rempah. Sering disajikan dalam roti pita dengan salad dan saus tahini.">
+                    
+                    <img src="D:/falafel.JPEG" class="card-img-top-custom" alt="Falafel">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-info mb-2"><i class="fas fa-flag"></i> Middle East</span>
+                        <h5 class="card-title fw-bold">Falafel</h5>
+                        <p class="card-text text-muted">Bola-bola goreng dari buncis/kacang fava, disajikan di roti pita.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Tidak Pedas | <i class="fas fa-seedling"></i> Vegetarian</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col food-item" data-nama="Poutine">
+                <div class="card card-custom h-100" data-bs-toggle="modal" data-bs-target="#detailModal" 
+                     data-title="Poutine" 
+                     data-country="Canada 🇨🇦" 
+                     data-detail="Hidangan ikonik Kanada yang terdiri dari kentang goreng, keju curd, dan kuah daging (gravy) panas. Perpaduan rasa gurih, asin, dan tekstur yang kaya.">
+                    
+                    <img src="D:/poutine.JPEG" class="card-img-top-custom" alt="Poutine">
+                    
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-danger mb-2"><i class="fas fa-flag"></i> Canada</span>
+                        <h5 class="card-title fw-bold">Poutine</h5>
+                        <p class="card-text text-muted">Kentang goreng dengan keju curd dan kuah daging.</p>
+                        <hr class="my-2">
+                        <small class="text-secondary"><i class="fas fa-pepper-hot text-success"></i> Tidak Pedas | <i class="fas fa-cheese"></i> Kentang/Keju</small>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        </section>
+    
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header bg-warning text-dark">
+            <h5 class="modal-title fw-bold" id="modalTitle"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="lead" id="modalCountry"></p>
+            <hr>
+            <p id="modalDetail"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <p class="mb-0">This website created by group four</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- JavaScript untuk Fungsionalitas Interaktif ---
+
+        // 1. Logika Pencarian (Filter)
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            const searchTerm = this.value.toLowerCase();
+            const foodItems = document.querySelectorAll('.food-item');
+
+            foodItems.forEach(item => {
+                const foodName = item.getAttribute('data-nama').toLowerCase();
+                if (foodName.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // 2. Logika Pengisian Data Modal
+        const detailModal = document.getElementById('detailModal');
+        detailModal.addEventListener('show.bs.modal', event => {
+            const button = event.relatedTarget; 
+            const title = button.getAttribute('data-title');
+            const country = button.getAttribute('data-country');
+            const detail = button.getAttribute('data-detail');
+
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalCountry').innerHTML = '<strong>Negara Asal:</strong> ' + country;
+            document.getElementById('modalDetail').textContent = detail;
+        });
+    </script>
+</body>
+</html>  
